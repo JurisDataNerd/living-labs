@@ -1,0 +1,11 @@
+
+   Role         │ Kampus       │ Email			 │ Password          │ Arah Halaman Setelah Login
+  ──────────────┼──────────────┼─────────────────────────┼───────────────────┼─────────────────────────────────────
+   Super Admin  │ Semua Kampus │ superadmin@kkn.local    │ SuperAdmin2026!   │ /admin (bisa kelola Kampus & Admin)
+   Admin Kampus │ UBN          │ admin@kkn.local         │ AdminKKN2026!     │ /admin (bisa tambah Dosen & atur
+                │              │			 │                   │ akses Mahasiswa UBN)
+   Dosen        │ UBN          │ dosen.ubn@kkn.local     │ DosenUBN2026!     │ /lecturer/mandates (beri mandat ke
+                │              │			 │                   │ Mahasiswa UBN)
+   Mahasiswa    │ UBN          │ mahasiswa.ubn@kkn.local │ MahasiswaUBN2026! │ /student/tasks (kelola plan/tugas &
+		│              │			 │                   │ kerjakan mandat)
+   Editor       │ UBN          │ editor@kkn.local        │ EditorKKN2026!    │ /admin

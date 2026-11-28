@@ -1,0 +1,82 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: cmsubn-db
+    restart: unless-stopped
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-cmsubn}
+      MYSQL_USER: ${DB_USERNAME:-cmsubn}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-cmsubn_pass}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-cmsubn_root_pass}
+    ports:
+      - "${FORWARD_DB_PORT:-3306}:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u ${DB_USERNAME:-cmsubn} -p${DB_PASSWORD:-cmsubn_pass} || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 10s
+    networks:
+      - cmsubn-network
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: cmsubn-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_NAME: "${APP_NAME:-CMS Diseminasi KKN}"
+      APP_ENV: ${APP_ENV:-local}
+      APP_KEY: ${APP_KEY:-base64:dvhDLjP9ZT3R5Vw1phkjiQ8wu12idN9MvoBc/s+s1ns=}
+      APP_DEBUG: "${APP_DEBUG:-true}"
+      APP_URL: ${APP_URL:-http://localhost:8000}
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: ${DB_DATABASE:-cmsubn}
+      DB_USERNAME: ${DB_USERNAME:-cmsubn}
+      DB_PASSWORD: ${DB_PASSWORD:-cmsubn_pass}
+      SESSION_DRIVER: database
+      QUEUE_CONNECTION: database
+      FILESYSTEM_DISK: local
+      AI_PROVIDER: ${AI_PROVIDER:-extractive}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_BASE_URL: ${AI_BASE_URL:-https://api.openai.com/v1}
+      AI_MODEL: ${AI_MODEL:-gpt-4o-mini}
+      AI_TIMEOUT: ${AI_TIMEOUT:-45}
+    ports:
+      - "${FORWARD_BACKEND_PORT:-8000}:80"
+    volumes:
+      - storage_app:/var/www/html/storage/app
+    networks:
+      - cmsubn-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: cmsubn-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "${FORWARD_FRONTEND_PORT:-3000}:80"
+    networks:
+      - cmsubn-network
+
+networks:
+  cmsubn-network:
+    driver: bridge
+
+volumes:
+  db_data:
+    driver: local
+  storage_app:
+    driver: local
