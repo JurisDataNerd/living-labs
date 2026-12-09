@@ -20,8 +20,8 @@ export default function PublicVideosPage() {
     <div>
       <div className="page-header">
         <div>
-          <h1 className="page-title">Video Dokumentasi</h1>
-          <p className="page-subtitle">Rekaman kegiatan dan video profil pengabdian masyarakat.</p>
+          <h1 className="page-title">Video</h1>
+          <p className="page-subtitle">Rekaman kegiatan di lapangan.</p>
         </div>
       </div>
 

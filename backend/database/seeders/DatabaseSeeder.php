@@ -18,7 +18,7 @@ class DatabaseSeeder extends Seeder
             ['name' => 'UNU Jogja', 'code' => 'unu-jogja', 'description' => 'Universitas Nahdlatul Ulama Yogyakarta'],
             ['name' => 'UBN', 'code' => 'ubn', 'description' => 'Universitas Banten / UBN'],
             ['name' => 'UGM', 'code' => 'ugm', 'description' => 'Universitas Gadjah Mada'],
-            ['name' => 'Umpati', 'code' => 'umpati', 'description' => 'Universitas Pattimura (Umpati)'],
+            ['name' => 'UNPATTI', 'code' => 'umpati', 'description' => 'Universitas Pattimura (UNPATTI)'],
         ];
 
         $campuses = [];
@@ -105,7 +105,7 @@ class DatabaseSeeder extends Seeder
         );
 
         KknGroup::firstOrCreate(
-            ['group_name' => 'Kelompok KKN Umpati 01', 'academic_year' => '2025/2026'],
+            ['group_name' => 'Kelompok KKN UNPATTI 01', 'academic_year' => '2025/2026'],
             [
                 'period' => 'Gelombang I',
                 'village_id' => $village->id,

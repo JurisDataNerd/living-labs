@@ -19,8 +19,8 @@ export default function PublicGalleryPage() {
     <div>
       <div className="page-header">
         <div>
-          <h1 className="page-title">Galeri Foto Kegiatan</h1>
-          <p className="page-subtitle">Dokumentasi visual pelaksanaan program Living Lab & Labsos di lapangan.</p>
+          <h1 className="page-title">Galeri Foto</h1>
+          <p className="page-subtitle">Dokumentasi foto kegiatan di lapangan.</p>
         </div>
       </div>
 

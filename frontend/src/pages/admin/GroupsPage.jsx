@@ -170,7 +170,7 @@ export default function GroupsPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Kelompok & Desa</h1>
-          <p className="page-subtitle">Kelola data desa lokasi Living Lab & Labsos dan kelompok mahasiswa.</p>
+          <p className="page-subtitle">Kelola data desa lokasi Living Lab dan kelompok mahasiswa.</p>
         </div>
         <div style={{ display: 'flex', gap: '0.5rem' }}>
           <button type="button" className="btn btn-secondary" onClick={openCreateVillage}>

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Download, Play, Presentation as PresentationIcon } from 'lucide-react';
 import { apiRequest } from '../../services/api';
+import { CampusBadge } from '../../components/CampusLogos';
 
 const API_BASE = import.meta.env.VITE_API_URL || '/api';
 
@@ -21,8 +22,8 @@ export default function PublicPresentationsPage() {
     <div>
       <div className="page-header">
         <div>
-          <h1 className="page-title">Presentasi Diseminasi</h1>
-          <p className="page-subtitle">Materi presentasi hasil Living Lab & Labsos yang telah dipublikasikan.</p>
+          <h1 className="page-title">Presentasi</h1>
+          <p className="page-subtitle">Materi presentasi yang telah dipublikasikan.</p>
         </div>
       </div>
 
@@ -36,13 +37,16 @@ export default function PublicPresentationsPage() {
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', gap: '1rem' }}>
           {items.map((item) => (
             <div key={item.id} className="card card-interactive" style={{ overflow: 'hidden', display: 'flex', flexDirection: 'column' }}>
-              <div style={{ height: '6px', background: 'linear-gradient(90deg, #1d4ed8 0%, #0f766e 100%)' }} />
+              <div style={{ height: '4px', background: 'var(--brand-primary)' }} />
               <div style={{ padding: '1.25rem', display: 'flex', flexDirection: 'column', gap: '0.55rem', flex: 1 }}>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
-                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.4rem', color: 'var(--brand-primary)', fontSize: '0.8rem', fontWeight: 600 }}>
-                    <PresentationIcon size={15} />
-                    <span>{item.group?.group_name}</span>
-                  </span>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexWrap: 'wrap' }}>
+                    <CampusBadge campus={item.group?.campus} />
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: 'var(--brand-primary)', fontSize: '0.8rem', fontWeight: 600 }}>
+                      <PresentationIcon size={14} />
+                      <span>{item.group?.group_name}</span>
+                    </span>
+                  </div>
                   {item.presentation_data?.slides?.length > 0 && (
                     <span className="badge badge-primary">{item.presentation_data.slides.length} Slide</span>
                   )}

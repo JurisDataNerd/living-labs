@@ -1,26 +1,27 @@
-import { BookOpen, Building2, Sparkles, Users } from 'lucide-react';
+import { BookOpen, Building2, Presentation, Users } from 'lucide-react';
+import { PARTNER_CAMPUSES } from '../../constants/campuses';
 
 const pillars = [
   {
     icon: BookOpen,
-    color: '#1d4ed8',
-    bg: '#dbeafe',
-    title: 'Dokumentasi Terpadu',
-    desc: 'Mengarsipkan laporan kegiatan, program kerja desa, foto lapangan, dan video dokumentasi secara rapi dan mudah ditelusuri.',
+    color: 'var(--brand-primary)',
+    bg: 'var(--brand-soft)',
+    title: 'Arsip Laporan & Program',
+    desc: 'Menyimpan laporan kegiatan, program kerja desa, foto, dan video dokumentasi.',
   },
   {
-    icon: Sparkles,
-    color: '#0f766e',
-    bg: '#ccfbf1',
-    title: 'AI Diseminasi Studio',
-    desc: 'Membantu ekstraksi dokumen laporan untuk menghasilkan struktur presentasi yang informatif, dapat diedit, serta diekspor ke PPTX dan PDF.',
+    icon: Presentation,
+    color: 'var(--brand-accent)',
+    bg: 'var(--success-soft)',
+    title: 'Studio Presentasi',
+    desc: 'Menyusun draf slide dari dokumen laporan untuk diedit, diputar di browser, dan diekspor ke PPTX/PDF.',
   },
   {
     icon: Building2,
-    color: '#7c3aed',
-    bg: '#ede9fe',
-    title: 'Kolaborasi Multi-Kampus',
-    desc: 'Mendukung pengelolaan kelompok lintas perguruan tinggi (UNU Jogja, UBN, UGM, Umpati) dengan isolasi data masing-masing kampus.',
+    color: 'var(--warning)',
+    bg: 'var(--warning-soft)',
+    title: 'Empat Kampus Mitra',
+    desc: 'Pengelolaan data terpisah untuk UGM, UBN, UNU Jogja, dan UNPATTI dalam satu portal bersama.',
   },
 ];
 
@@ -28,16 +29,26 @@ export default function AboutPage() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem', maxWidth: '980px', margin: '0 auto' }}>
       <div className="card" style={{ padding: '2rem' }}>
-        <span className="badge badge-primary" style={{ marginBottom: '0.75rem' }}>Tentang Platform</span>
-        <h1 className="page-title" style={{ marginBottom: '0.75rem', fontSize: '1.7rem' }}>
-          Tentang Portal Living Lab & Labsos
+        <h1 className="page-title" style={{ marginBottom: '0.65rem', fontSize: '1.65rem' }}>
+          Konsorsium Living Labs Kampus
         </h1>
-        <p style={{ color: 'var(--text-secondary)', lineHeight: 1.75, marginBottom: '1rem' }}>
-          Portal Living Lab & Labsos adalah sistem informasi akademik untuk mendokumentasikan, mempublikasikan, dan mendiseminasikan hasil kegiatan pengabdian serta laboratorium sosial masyarakat secara transparan dan terstruktur.
+        <p style={{ color: 'var(--text-secondary)', lineHeight: 1.7, margin: 0 }}>
+          Portal dokumentasi kegiatan KKN yang dikelola oleh administrator kampus, editor, dosen pembimbing, dan mahasiswa dari UGM, UBN, UNU Jogja, dan UNPATTI sebelum dipublikasikan.
         </p>
-        <p style={{ color: 'var(--text-secondary)', lineHeight: 1.75, margin: 0 }}>
-          Seluruh laporan kegiatan, program kerja desa, foto dokumentasi, video lapangan, serta materi presentasi dikelola melalui CMS terpusat oleh administrator, editor, dosen pembimbing, dan mahasiswa sebelum dipublikasikan kepada masyarakat luas.
-        </p>
+      </div>
+
+      <div className="campus-partner-grid">
+        {PARTNER_CAMPUSES.map((campus) => (
+          <div key={campus.code} className="card campus-partner-card">
+            <div className="campus-partner-logo-wrap">
+              <img src={campus.logo} alt={campus.alt} loading="lazy" />
+            </div>
+            <div style={{ minWidth: 0 }}>
+              <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>{campus.shortName}</div>
+              <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', lineHeight: 1.35 }}>{campus.fullName}</div>
+            </div>
+          </div>
+        ))}
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '1rem' }}>
@@ -52,14 +63,14 @@ export default function AboutPage() {
         ))}
       </div>
 
-      <div className="card" style={{ padding: '1.5rem 2rem', display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
-        <span className="stat-icon" style={{ background: '#fef3c7', color: '#d97706' }}>
+      <div className="card" style={{ padding: '1.35rem 1.75rem', display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
+        <span className="stat-icon" style={{ background: 'var(--warning-soft)', color: 'var(--warning)' }}>
           <Users size={19} />
         </span>
         <div style={{ flex: 1, minWidth: '240px' }}>
-          <div style={{ fontWeight: 700, fontSize: '0.98rem' }}>Alur Verifikasi Berjenjang</div>
+          <div style={{ fontWeight: 700, fontSize: '0.98rem' }}>Alur Verifikasi</div>
           <div style={{ fontSize: '0.86rem', color: 'var(--text-secondary)' }}>
-            Dosen memberikan mandat tugas, mahasiswa mengunggah bukti lengkap (Laporan, Foto, PPT), lalu dosen memverifikasi sebelum publikasi.
+            Dosen memberi tugas, mahasiswa mengunggah laporan/foto/PPT, dan dosen memverifikasi sebelum publikasi.
           </div>
         </div>
       </div>

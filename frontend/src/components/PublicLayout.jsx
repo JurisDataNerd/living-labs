@@ -1,131 +1,186 @@
-import { useState } from 'react';
-import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
-import { BookOpen, Menu, Search, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { ChevronDown, Menu, Search, X } from 'lucide-react';
+import { CampusLogoStrip } from './CampusLogos';
 
-const navLinks = [
-  { to: '/', label: 'Beranda', end: true },
-  { to: '/about', label: 'Tentang' },
+const dropdownMenus = [
+  {
+    id: 'publikasi',
+    label: 'Publikasi',
+    paths: ['/reports', '/programs', '/presentations'],
+    items: [
+      { to: '/reports', label: 'Laporan' },
+      { to: '/programs', label: 'Program Kerja' },
+      { to: '/presentations', label: 'Presentasi' },
+    ],
+  },
+  {
+    id: 'media',
+    label: 'Media',
+    paths: ['/gallery', '/videos'],
+    items: [
+      { to: '/gallery', label: 'Galeri Foto' },
+      { to: '/videos', label: 'Video' },
+    ],
+  },
+];
+
+const allLinks = [
+  { to: '/', label: 'Beranda' },
   { to: '/groups', label: 'Kelompok' },
   { to: '/reports', label: 'Laporan' },
-  { to: '/programs', label: 'Program' },
-  { to: '/gallery', label: 'Galeri' },
-  { to: '/videos', label: 'Video' },
+  { to: '/programs', label: 'Program Kerja' },
   { to: '/presentations', label: 'Presentasi' },
+  { to: '/gallery', label: 'Galeri Foto' },
+  { to: '/videos', label: 'Video' },
+  { to: '/about', label: 'Tentang' },
 ];
 
 export default function PublicLayout() {
   const [query, setQuery] = useState('');
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null);
+  const navRef = useRef(null);
+  const searchInputRef = useRef(null);
   const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    setOpenDropdown(null);
+    setMobileOpen(false);
+  }, [location.pathname, location.search]);
+
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (navRef.current && !navRef.current.contains(e.target)) {
+        setOpenDropdown(null);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  useEffect(() => {
+    if (searchOpen) {
+      searchInputRef.current?.focus();
+    }
+  }, [searchOpen]);
 
   const handleSearch = (e) => {
     e.preventDefault();
     const trimmed = query.trim();
     if (trimmed) {
       setMobileOpen(false);
+      setSearchOpen(false);
       navigate(`/search?q=${encodeURIComponent(trimmed)}`);
     }
   };
 
   return (
-    <div className="banda-public-shell">
-      <header
-        style={{
-          background: 'rgba(255, 255, 255, 0.88)',
-          backdropFilter: 'blur(14px)',
-          borderBottom: '1px solid rgba(226, 232, 240, 0.8)',
-          position: 'sticky',
-          top: 0,
-          zIndex: 40,
-        }}
-      >
-        <div
-          style={{
-            maxWidth: '1240px',
-            margin: '0 auto',
-            padding: '0.8rem 1.25rem',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            gap: '1rem',
-          }}
-        >
-          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', fontWeight: 700, fontSize: '1.02rem', color: 'var(--text-primary)' }}>
-            <span
-              style={{
-                width: '36px',
-                height: '36px',
-                borderRadius: '10px',
-                background: 'linear-gradient(135deg, #0e7490 0%, #1d4ed8 60%, #d97706 100%)',
-                color: '#fff',
-                display: 'inline-flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                flexShrink: 0,
-              }}
-            >
-              <BookOpen size={18} />
-            </span>
-            <span style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.15 }}>
-              <span>Living Lab & Labsos</span>
-              <span style={{ fontSize: '0.68rem', fontWeight: 600, color: '#0e7490', letterSpacing: '0.03em' }}>
-                BANDA NEIRA • MALUKU
-              </span>
-            </span>
+    <div className="public-shell">
+      <header className="public-header" ref={navRef}>
+        <div className="public-header-inner">
+          <Link to="/" className="public-brand">
+            <CampusLogoStrip size="sm" compact />
+            <span className="public-brand-title">Living Labs</span>
           </Link>
 
-          <nav className="public-nav-desktop">
-            {navLinks.map(({ to, label, end }) => (
-              <NavLink
-                key={to}
-                to={to}
-                end={end}
-                style={({ isActive }) => ({
-                  padding: '0.42rem 0.78rem',
-                  borderRadius: '999px',
-                  fontSize: '0.86rem',
-                  fontWeight: isActive ? 600 : 500,
-                  background: isActive ? '#e0f2fe' : 'transparent',
-                  color: isActive ? '#0e7490' : 'var(--text-secondary)',
-                })}
-              >
-                {label}
-              </NavLink>
-            ))}
+          <nav className="public-nav-desktop" aria-label="Navigasi Utama">
+            <NavLink
+              to="/"
+              end
+              className={({ isActive }) => `public-nav-link${isActive ? ' active' : ''}`}
+            >
+              Beranda
+            </NavLink>
+
+            <NavLink
+              to="/groups"
+              className={({ isActive }) => `public-nav-link${isActive ? ' active' : ''}`}
+            >
+              Kelompok
+            </NavLink>
+
+            {dropdownMenus.map((group) => {
+              const isGroupActive = group.paths.some((p) => location.pathname.startsWith(p));
+              const isOpen = openDropdown === group.id;
+
+              return (
+                <div key={group.id} className="public-nav-dropdown">
+                  <button
+                    type="button"
+                    className={`public-nav-link public-nav-trigger${isGroupActive ? ' active' : ''}`}
+                    aria-expanded={isOpen}
+                    onClick={() => setOpenDropdown(isOpen ? null : group.id)}
+                  >
+                    <span>{group.label}</span>
+                    <ChevronDown size={14} style={{ transform: isOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.15s ease' }} />
+                  </button>
+
+                  {isOpen && (
+                    <div className="public-dropdown-menu">
+                      {group.items.map((item) => (
+                        <NavLink
+                          key={item.to}
+                          to={item.to}
+                          className={({ isActive }) => `public-dropdown-item${isActive ? ' active' : ''}`}
+                        >
+                          {item.label}
+                        </NavLink>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+
+            <NavLink
+              to="/about"
+              className={({ isActive }) => `public-nav-link${isActive ? ' active' : ''}`}
+            >
+              Tentang
+            </NavLink>
           </nav>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-            <form onSubmit={handleSearch} className="desktop-only" style={{ display: 'flex', alignItems: 'center', position: 'relative' }}>
-              <input
-                type="search"
-                className="form-control"
-                placeholder="Cari laporan, program..."
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                style={{ paddingRight: '2.2rem', height: '36px', width: '190px', fontSize: '0.84rem', borderRadius: '999px' }}
-              />
+          <div className="public-header-actions">
+            {searchOpen ? (
+              <form onSubmit={handleSearch} className="public-search-form">
+                <input
+                  ref={searchInputRef}
+                  type="search"
+                  className="form-control public-search-input"
+                  placeholder="Cari laporan, program..."
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                />
+                <button
+                  type="button"
+                  aria-label="Tutup pencarian"
+                  className="public-search-close"
+                  onClick={() => setSearchOpen(false)}
+                >
+                  <X size={14} />
+                </button>
+              </form>
+            ) : (
               <button
-                type="submit"
-                aria-label="Cari"
-                style={{
-                  position: 'absolute',
-                  right: '0.55rem',
-                  background: 'transparent',
-                  border: 'none',
-                  color: 'var(--text-muted)',
-                  cursor: 'pointer',
-                  display: 'flex',
-                }}
+                type="button"
+                className="btn btn-secondary btn-sm public-search-toggle"
+                aria-label="Buka pencarian"
+                onClick={() => setSearchOpen(true)}
               >
                 <Search size={15} />
               </button>
-            </form>
-            <Link to="/admin" className="btn btn-primary btn-sm" style={{ borderRadius: '999px', paddingInline: '1rem', background: '#0e7490' }}>
+            )}
+
+            <Link to="/admin" className="btn btn-primary btn-sm" style={{ whiteSpace: 'nowrap' }}>
               Masuk
             </Link>
+
             <button
               type="button"
-              className="btn btn-secondary btn-sm mobile-only"
+              className="btn btn-secondary btn-sm public-menu-toggle"
               onClick={() => setMobileOpen((v) => !v)}
               aria-label="Menu Navigasi"
             >
@@ -149,11 +204,11 @@ export default function PublicLayout() {
                 <Search size={16} />
               </button>
             </form>
-            {navLinks.map(({ to, label, end }) => (
+            {allLinks.map(({ to, label }) => (
               <NavLink
                 key={to}
                 to={to}
-                end={end}
+                end={to === '/'}
                 onClick={() => setMobileOpen(false)}
                 style={({ isActive }) => ({
                   padding: '0.5rem 0.75rem',
@@ -171,44 +226,26 @@ export default function PublicLayout() {
         )}
       </header>
 
-      <main style={{ flex: 1, maxWidth: '1240px', width: '100%', margin: '0 auto', padding: '1.75rem 1.25rem' }}>
+      <main className="public-main">
         <Outlet />
       </main>
 
-      <footer
-        style={{
-          background: 'var(--bg-sidebar)',
-          color: '#cbd5e1',
-          padding: '2.5rem 1.25rem 1.75rem',
-          fontSize: '0.86rem',
-          marginTop: '2rem',
-        }}
-      >
-        <div
-          style={{
-            maxWidth: '1240px',
-            margin: '0 auto',
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-            gap: '1.75rem',
-            paddingBottom: '1.75rem',
-            borderBottom: '1px solid #1e293b',
-          }}
-        >
+      <footer className="public-footer">
+        <div className="public-footer-grid">
           <div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', fontWeight: 700, fontSize: '1.02rem', color: '#f8fafc', marginBottom: '0.6rem' }}>
-              <BookOpen size={18} style={{ color: '#60a5fa' }} />
-              <span>Living Lab & Labsos</span>
+            <div style={{ fontWeight: 700, fontSize: '1.05rem', color: '#f8fafc', marginBottom: '0.6rem' }}>
+              Konsorsium Living Labs Kampus
             </div>
-            <p style={{ margin: 0, color: '#94a3b8', lineHeight: 1.6 }}>
-              Portal dokumentasi, publikasi program pengabdian masyarakat, dan diseminasi presentasi berbasis AI untuk kawasan Kepulauan Banda Neira, Maluku.
+            <p style={{ margin: '0 0 0.9rem', color: '#94a3b8', lineHeight: 1.6 }}>
+              Arsip laporan, program kerja, dokumentasi, dan materi presentasi KKN UGM, UBN, UNU, dan UNPATTI.
             </p>
+            <CampusLogoStrip size="md" showLabels dark />
           </div>
 
           <div>
             <div style={{ fontWeight: 700, color: '#f8fafc', marginBottom: '0.6rem' }}>Jelajahi Portal</div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '0.4rem' }}>
-              {navLinks.map(({ to, label }) => (
+              {allLinks.map(({ to, label }) => (
                 <Link key={to} to={to} style={{ color: '#94a3b8' }}>
                   {label}
                 </Link>
@@ -227,9 +264,8 @@ export default function PublicLayout() {
           </div>
         </div>
 
-        <div style={{ maxWidth: '1240px', margin: '1.25rem auto 0', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: '0.75rem', color: '#64748b', fontSize: '0.8rem' }}>
-          <div>© 2026 Living Lab & Labsos • Banda Neira, Kepulauan Banda</div>
-          <div>AI Diseminasi Studio</div>
+        <div className="public-footer-bottom">
+          <div>© 2026 Konsorsium Living Labs Kampus • UGM, UBN, UNU &amp; UNPATTI</div>
         </div>
       </footer>
     </div>

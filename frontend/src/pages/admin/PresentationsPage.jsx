@@ -94,11 +94,11 @@ export default function PresentationsPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Manajemen Presentasi</h1>
-          <p className="page-subtitle">Kelola presentasi hasil AI Studio maupun unggahan PPTX/PDF.</p>
+          <p className="page-subtitle">Kelola presentasi hasil Studio Presentasi maupun unggahan PPTX/PDF.</p>
         </div>
         <div style={{ display: 'flex', gap: '0.5rem' }}>
           <Link to="/admin/ai-studio" className="btn btn-secondary">
-            <Sparkles size={16} /> Buka AI Studio
+            <Sparkles size={16} /> Buka Studio Presentasi
           </Link>
           <button
             type="button"
@@ -121,7 +121,7 @@ export default function PresentationsPage() {
       ) : error ? (
         <div className="card state-box" style={{ color: 'var(--danger)' }}>{error}</div>
       ) : !items.length ? (
-        <div className="card state-box">Belum ada presentasi. Gunakan AI Studio atau upload file PPTX/PDF.</div>
+        <div className="card state-box">Belum ada presentasi. Gunakan Studio Presentasi atau upload file PPTX/PDF.</div>
       ) : (
         <div className="card table-wrap">
           <table className="data-table">

@@ -49,7 +49,7 @@ export async function exportPresentationToPptx(presentation, { syncToServer = tr
 
   const pptx = new PptxGenJS();
   pptx.layout = 'LAYOUT_16x9';
-  pptx.title = presentation.title || 'Presentasi Living Lab & Labsos';
+  pptx.title = presentation.title || 'Presentasi Living Lab';
 
   slides.forEach((slide, index) => {
     const s = pptx.addSlide();

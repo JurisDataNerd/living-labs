@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowLeft, BookOpen } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
+import { CampusLogoStrip } from '../../components/CampusLogos';
 
 const demoAccounts = [
   { label: 'Super Admin', role: 'Semua Kampus', email: 'superadmin@kkn.local', password: 'SuperAdmin2026!' },
@@ -66,38 +66,22 @@ export default function LoginPage() {
   return (
     <div
       style={{
-        minHeight: '100vh',
+        minHeight: '100dvh',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '1rem',
-        background: 'linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%)',
+        padding: '1.25rem',
+        background: '#0f172a',
       }}
     >
-      <motion.div
-        initial={{ opacity: 0, y: 14 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="card"
-        style={{ width: '100%', maxWidth: '430px', padding: '2rem', boxShadow: 'var(--shadow-lg)' }}
-      >
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', marginBottom: '1rem' }}>
-          <span
-            style={{
-              width: '38px',
-              height: '38px',
-              borderRadius: '10px',
-              background: 'linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%)',
-              color: '#fff',
-              display: 'inline-flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-            }}
-          >
-            <BookOpen size={19} />
-          </span>
-          <div>
-            <h1 style={{ margin: 0, fontSize: '1.3rem', lineHeight: 1.2 }}>Living Lab & Labsos</h1>
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>Portal Diseminasi & AI Studio</div>
+      <div className="card" style={{ width: '100%', maxWidth: '440px', padding: '2rem', boxShadow: 'var(--shadow-lg)' }}>
+        <div style={{ marginBottom: '1rem' }}>
+          <CampusLogoStrip size="md" />
+        </div>
+        <div style={{ marginBottom: '0.4rem' }}>
+          <h1 style={{ margin: 0, fontSize: '1.25rem', lineHeight: 1.25 }}>Konsorsium Living Labs Kampus</h1>
+          <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', marginTop: '0.15rem' }}>
+            Workspace UGM · UBN · UNU · UNPATTI
           </div>
         </div>
         <p style={{ margin: '0 0 1.4rem', color: 'var(--text-secondary)', fontSize: '0.88rem' }}>
@@ -151,8 +135,8 @@ export default function LoginPage() {
         </form>
 
         <div style={{ marginTop: '1.35rem', paddingTop: '1.1rem', borderTop: '1px solid var(--border-color)' }}>
-          <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.6rem' }}>
-            Demo Akun Presentasi (1-Klik Masuk)
+          <div style={{ fontSize: '0.75rem', fontWeight: 700, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '0.6rem' }}>
+            Akun Demo (1-Klik Masuk)
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '0.5rem' }}>
             {demoAccounts.map((acc) => (
@@ -176,7 +160,7 @@ export default function LoginPage() {
             <ArrowLeft size={14} /> Kembali ke Portal Publik
           </Link>
         </div>
-      </motion.div>
+      </div>
     </div>
   );
 }

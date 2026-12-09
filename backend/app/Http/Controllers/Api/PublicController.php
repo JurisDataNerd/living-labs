@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Campus;
 use App\Models\Category;
 use App\Models\KknGroup;
 use App\Models\Media;
@@ -27,12 +28,16 @@ class PublicController extends Controller
                 'media' => Media::count(),
                 'presentations' => Presentation::where('status', Presentation::STATUS_PUBLISHED)->count(),
             ],
+            'campuses' => Campus::where('is_active', true)
+                ->withCount('groups')
+                ->orderBy('id')
+                ->get(['id', 'name', 'code', 'description']),
             'latest_reports' => Report::published()
-                ->with(['group.village', 'categories'])
+                ->with(['group.village', 'group.campus', 'categories'])
                 ->latest('published_at')
                 ->limit(4)
                 ->get(),
-            'latest_programs' => Program::with('group.village')
+            'latest_programs' => Program::with(['group.village', 'group.campus'])
                 ->withCount('media')
                 ->latest('implementation_date')
                 ->limit(4)
@@ -47,7 +52,7 @@ class PublicController extends Controller
 
     public function groups(Request $request): JsonResponse
     {
-        $query = KknGroup::with('village')
+        $query = KknGroup::with(['village', 'campus'])
             ->withCount([
                 'reports' => fn ($q) => $q->where('publication_status', Report::STATUS_PUBLISHED),
                 'programs',
@@ -55,6 +60,10 @@ class PublicController extends Controller
             ])
             ->orderByDesc('academic_year')
             ->orderBy('group_name');
+
+        if ($campus = $request->string('campus')->toString()) {
+            $this->applyCampusFilter($query, $campus, 'campus');
+        }
 
         if ($search = $request->string('search')->toString()) {
             $query->where(function ($q) use ($search) {
@@ -70,8 +79,12 @@ class PublicController extends Controller
     public function reports(Request $request): JsonResponse
     {
         $query = Report::published()
-            ->with(['group.village', 'categories'])
+            ->with(['group.village', 'group.campus', 'categories'])
             ->latest('published_at');
+
+        if ($campus = $request->string('campus')->toString()) {
+            $this->applyCampusFilter($query, $campus, 'group.campus');
+        }
 
         if ($categorySlug = $request->string('category')->toString()) {
             $query->whereHas('categories', fn ($q) => $q->where('slug', $categorySlug));
@@ -120,9 +133,13 @@ class PublicController extends Controller
 
     public function programs(Request $request): JsonResponse
     {
-        $query = Program::with('group.village')
+        $query = Program::with(['group.village', 'group.campus'])
             ->withCount('media')
             ->latest('implementation_date');
+
+        if ($campus = $request->string('campus')->toString()) {
+            $this->applyCampusFilter($query, $campus, 'group.campus');
+        }
 
         if ($groupId = $request->integer('group_id')) {
             $query->where('group_id', $groupId);
@@ -201,7 +218,7 @@ class PublicController extends Controller
     public function presentations(): JsonResponse
     {
         $presentations = Presentation::where('status', Presentation::STATUS_PUBLISHED)
-            ->with(['group.village', 'report:id,title,slug'])
+            ->with(['group.village', 'group.campus', 'report:id,title,slug'])
             ->latest('updated_at')
             ->get();
 
@@ -291,5 +308,14 @@ class PublicController extends Controller
             'programs' => $programs,
             'groups' => $groups,
         ]);
+    }
+
+    private function applyCampusFilter($query, string $campus, string $relation): void
+    {
+        $codes = in_array(strtolower($campus), ['unpatti', 'umpati'], true)
+            ? ['unpatti', 'umpati']
+            : [$campus];
+
+        $query->whereHas($relation, fn ($q) => $q->whereIn('code', $codes));
     }
 }

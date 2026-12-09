@@ -72,7 +72,7 @@ export default function CategoriesPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Kategori Laporan</h1>
-          <p className="page-subtitle">Kelompokkan laporan Living Lab & Labsos berdasarkan tema kegiatan.</p>
+          <p className="page-subtitle">Kelompokkan laporan Living Lab berdasarkan tema kegiatan.</p>
         </div>
         <button
           type="button"

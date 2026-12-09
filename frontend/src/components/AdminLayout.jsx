@@ -25,7 +25,7 @@ const cmsNavItems = [
   { to: '/admin/programs', label: 'Program Kerja', icon: FolderKanban },
   { to: '/admin/media', label: 'Media Galeri', icon: ImageIcon },
   { to: '/admin/presentations', label: 'Presentasi', icon: Presentation },
-  { to: '/admin/ai-studio', label: 'AI Studio', icon: Sparkles },
+  { to: '/admin/ai-studio', label: 'Studio Presentasi', icon: Sparkles },
   { to: '/admin/categories', label: 'Kategori', icon: Tags },
 ];
 
@@ -78,7 +78,7 @@ export default function AdminLayout() {
       <aside className={sidebarOpen ? 'admin-sidebar open' : 'admin-sidebar'}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '0 0.5rem 1.25rem' }}>
           <div>
-            <div style={{ fontWeight: 700, fontSize: '1.05rem', letterSpacing: '-0.01em' }}>Living Lab & Labsos</div>
+            <div style={{ fontWeight: 700, fontSize: '1.05rem', letterSpacing: '-0.01em' }}>Living Labs</div>
             <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
               {isStudent ? 'Workspace Mahasiswa' : isLecturer ? 'Workspace Dosen' : 'Admin & Studio Panel'}
             </div>

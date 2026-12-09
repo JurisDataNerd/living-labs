@@ -137,7 +137,7 @@ export default function CampusesAndUsersPage() {
           </h1>
           <p className="page-subtitle">
             {isSuperAdmin
-              ? 'Kelola kampus (UNU Jogja, UBN, UGM, Umpati) dan tambahkan admin kampus, dosen, atau mahasiswa.'
+              ? 'Kelola kampus (UNU Jogja, UBN, UGM, UNPATTI) dan tambahkan admin kampus, dosen, atau mahasiswa.'
               : `Tambahkan dosen atau berikan/cabut izin login mahasiswa untuk ${user?.campus?.name || 'kampus Anda'}.`}
           </p>
         </div>

@@ -41,7 +41,7 @@ export default function AIStudioPage() {
         }),
       });
       setGenerated(res.data);
-      addToast('Presentasi berhasil dibuat oleh AI Dissemination Studio.');
+      addToast('Presentasi berhasil dibuat oleh Studio Presentasi.');
     } catch (err) {
       addToast(err.message, 'error');
     } finally {
@@ -53,8 +53,8 @@ export default function AIStudioPage() {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
       <div className="page-header" style={{ marginBottom: 0 }}>
         <div>
-          <h1 className="page-title">AI Dissemination Studio</h1>
-          <p className="page-subtitle">Ubah laporan Living Lab & Labsos menjadi struktur slide presentasi otomatis tanpa mengarang fakta.</p>
+          <h1 className="page-title">Studio Presentasi</h1>
+          <p className="page-subtitle">Susun draf slide presentasi otomatis dari laporan Living Lab tanpa mengarang fakta.</p>
         </div>
         <Link to="/admin/presentations" className="btn btn-secondary">
           Kelola Semua Presentasi

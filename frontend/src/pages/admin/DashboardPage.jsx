@@ -6,7 +6,7 @@ import { apiRequest } from '../../services/api';
 const statMeta = [
   { key: 'total_groups', label: 'Kelompok', icon: Users, color: '#1d4ed8', bg: '#dbeafe' },
   { key: 'total_reports', label: 'Laporan', icon: FileText, color: '#059669', bg: '#d1fae5' },
-  { key: 'total_programs', label: 'Program Kerja', icon: FolderKanban, color: '#7c3aed', bg: '#ede9fe' },
+  { key: 'total_programs', label: 'Program Kerja', icon: FolderKanban, color: '#0f766e', bg: '#ccfbf1' },
   { key: 'total_photos', label: 'Foto Kegiatan', icon: Image, color: '#d97706', bg: '#fef3c7' },
   { key: 'total_videos', label: 'Video Kegiatan', icon: Video, color: '#dc2626', bg: '#fee2e2' },
   { key: 'total_presentations', label: 'Presentasi', icon: Presentation, color: '#0891b2', bg: '#cffafe' },
@@ -32,7 +32,7 @@ export default function DashboardPage() {
       <div className="page-header">
         <div>
           <h1 className="page-title">Dashboard</h1>
-          <p className="page-subtitle">Ringkasan dokumentasi Living Lab & Labsos dari database.</p>
+          <p className="page-subtitle">Ringkasan dokumentasi Living Lab dari database.</p>
         </div>
       </div>
 
